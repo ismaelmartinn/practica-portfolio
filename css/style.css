@@ -1,0 +1,422 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fondo: #020617;
+    --color-superficie: #0f172a;
+    --color-superficie-alterna: #1e293b;
+    --color-texto: #e2e8f0;
+    --color-texto-suave: #94a3b8;
+    --color-borde: #1e293b;
+    --color-borde-campo: #334155;
+    --color-campo: #1e293b;
+    --color-primario: #818cf8;
+    --color-primario-hover: #a5b4fc;
+    --color-primario-suave: #1e1b4b;
+    --color-sobre-primario: #0f172a;
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.4), 0 0.75rem 2rem rgb(0 0 0 / 0.45);
+  }
+}
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+.contenedor {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+/* Estilos de la cabecera */
+header {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+
+  .contenedor {
+    padding: 1rem 0;
+    gap: 0.75rem;
+    display: flex;
+    flex-direction: column;
+
+    .logotipo {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--color-texto);
+
+      .logo__icono {
+        display: grid;
+        place-items: center;
+        color: var(--color-sobre-primario);
+        font-weight: 700;
+        border-radius: 50%;
+        background-color: var(--color-primario);
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+
+      .logo__texto {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+        .nombre {
+          color: var(--color-texto);
+          font-weight: 700;
+          font-size: 1.125rem;
+        }
+
+        .rol {
+          color: var(--color-texto-suave);
+          font-size: 0.875rem;
+        }
+      }
+    }
+
+    nav {
+      ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        li {
+          a {
+            display: block;
+            padding: 0.6rem 0.875rem;
+            font-weight: 500;
+            border-radius: var(--radio-pequeno);
+            text-decoration: none;
+            color: var(--color-texto);
+          }
+
+          a[aria-current="page"] {
+            background-color: var(--color-primario-suave);
+            color: var(--color-primario);
+            font-weight: 600;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Controles: cuadros de texto, desplegable y área de texto */
+
+.input,
+select,
+.textarea {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio-pequeno);
+  background-color: var(--color-campo);
+  color: var(--color-texto);
+}
+
+.input:focus,
+select:focus,
+.textarea:focus {
+  border-color: var(--color-primario);
+}
+
+.textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-texto-suave);
+}
+
+/* Estilos Pagina principal */
+
+main {
+  padding: 2.5rem 0 3.5rem;
+
+  .presentacion {
+    .presentacion__antetitulo {
+      color: var(--color-primario);
+      font-size: 0.875rem;
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .presentacion__subtitulo {
+      color: var(--color-texto-suave);
+      max-width: 38rem;
+      margin: 0 0 2rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  .formulario {
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radio);
+    border: 1px solid var(--color-borde);
+
+    fieldset {
+      border: none;
+    }
+    .input__grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .input__grupo.formulario__politica {
+      display: flex;
+      flex-direction: row;
+      align-items: start;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+
+      input[type="checkbox"] {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0.15rem 0 0;
+        accent-color: var(--color-primario);
+      }
+      label {
+        margin: 0;
+        font-weight: 400;
+      }
+
+      a {
+        color: var(--color-primario);
+      }
+    }
+    .input__grupo {
+      label {
+        margin: 0.8rem 0 0.2rem 0;
+        font-weight: 600;
+        font-size: 0.95rem;
+
+        span {
+          color: var(--color-primario);
+        }
+      }
+    }
+
+    .datos {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      cursor: pointer;
+    }
+  }
+
+  .aviso__obligatorios {
+    font-size: 0.875rem;
+    color: var(--color-texto-suave);
+    margin: 1.25rem 0;
+  }
+
+  .btns {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+.btn {
+  padding: 0.8rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radio-pequeno);
+  background-color: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  border-color: var(--color-primario);
+}
+
+.btn--outline {
+  border-color: var(--color-borde-campo);
+  color: var(--color-texto);
+}
+
+/* Estilos pie de pagina */
+footer {
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  padding: 2rem 0;
+  .contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+
+    nav {
+      width: 100%;
+      max-width: 20rem;
+    }
+
+    .enlaces {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+      list-style: none;
+
+      a {
+        display: block;
+        border: 1px solid var(--color-borde-campo);
+        padding: 0.5rem 1rem;
+        color: var(--color-texto);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        border-radius: 999px;
+      }
+    }
+
+    p {
+      color: var(--color-texto-suave);
+      margin: 0;
+      font-size: 0.875rem;
+    }
+  }
+}
+
+/* Interacción: solo con ratón */
+
+@media (hover: hover) and (pointer: fine) {
+  header nav a:not([aria-current="page"]):hover,
+  .btn--outline:hover,
+  .enlaces a:hover {
+    background-color: var(--color-superficie-alterna);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-primario-hover);
+    border-color: var(--color-primario-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header nav a,
+  .btn,
+  .enlaces a {
+    transition:
+      background-color 0.2s ease-in-out,
+      border-color 0.2s ease-in-out;
+  }
+}
+/* Responsive */
+@media (min-width: 64rem) {
+  header {
+    .contenedor {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      nav {
+        ul {
+          flex-direction: row;
+        }
+      }
+    }
+  }
+
+  /* Estilos Pagina principal */
+
+  main {
+    padding: 4rem 0 5rem;
+
+    .presentacion {
+      max-width: 52rem;
+      margin-inline: auto;
+      text-align: center;
+
+      .presentacion__subtitulo {
+        margin-inline: auto;
+      }
+    }
+
+    .formulario {
+      max-width: 52rem;
+      margin-inline: auto;
+      padding: 2.5rem;
+
+      .input__grupo--completo {
+        grid-column: 1 / -1;
+      }
+
+      .datos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .btns {
+      flex-direction: row;
+      justify-content: end;
+    }
+  }
+
+  /* Estilos pie de pagina */
+  footer {
+    .contenedor {
+      flex-direction: row;
+      justify-content: space-between;
+
+      nav {
+        order: 1;
+        width: auto;
+        max-width: none;
+        .enlaces {
+          flex-direction: row;
+        }
+      }
+    }
+  }
+}
